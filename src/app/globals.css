@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-slate-700 antialiased; }
+  h1, h2, h3, h4 { @apply font-display font-bold tracking-tight text-navy; }
+}
+
+@layer components {
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-leaf; }
+  .eyebrow-light { @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-lime; }
+  .card { @apply rounded-md border border-slate-200 bg-white p-6; }
+  .pillar-card { @apply rounded-b-md border-t-[3px] border-leaf bg-mist p-6; }
+  .tag { @apply inline-block rounded-md bg-mist px-3 py-1.5 text-xs font-medium text-navy; }
+}

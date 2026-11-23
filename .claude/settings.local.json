@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npm install)",
+      "Bash(claude mcp auth --help:*)",
+      "Bash(claude auth --help:*)"
+    ]
+  }
+}
