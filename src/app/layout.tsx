@@ -5,6 +5,7 @@ import { siteConfig } from '@/data/site';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CtaBand } from '@/components/sections/CtaBand';
+import { CartDrawer } from '@/components/cart/CartDrawer';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' });
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-1">{children}</main>
         <CtaBand />
         <Footer />
+        <CartDrawer />
       </body>
     </html>
   );

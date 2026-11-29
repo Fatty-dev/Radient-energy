@@ -5,7 +5,8 @@
       "Bash(npm run dev:*)",
       "Bash(npm install)",
       "Bash(claude mcp auth --help:*)",
-      "Bash(claude auth --help:*)"
+      "Bash(claude auth --help:*)",
+      "Bash(npm run build:*)"
     ]
   }
 }

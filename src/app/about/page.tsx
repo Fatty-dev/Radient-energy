@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { PageHero } from '@/components/sections/PageHero';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Placeholder } from '@/components/ui/Placeholder';
 import { images } from '@/data/images';
 
 export const metadata: Metadata = { title: 'About Us', description: 'Radiant Energy Systems Ltd develops technology and infrastructure concepts that bring renewable generation, energy storage and electric mobility together.' };
@@ -83,14 +82,19 @@ export default function AboutPage() {
       <Section tone="mist">
         <p className="eyebrow">Leadership</p>
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-16">
-          <Placeholder label="[PORTRAIT TO BE SUPPLIED: Emmanuel Jack]" className="aspect-[4/5]" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-md">
+            <Image src="/images/jack.jpg" alt="Jack - Founder and CEO of Radiant Energy Systems" fill sizes="360px" className="object-cover" />
+          </div>
           <div>
-            <h2 className="text-3xl font-bold">Emmanuel Jack</h2>
+            <div className='flex items-center gap-4'>
+            <h2 className="text-3xl font-bold">Jack</h2>
+            <h2 className="text-3xl font-bold">Emmamuel</h2>
+            </div>
             <p className="mt-1 text-sm font-semibold text-leaf">Founder and Chief Executive Officer</p>
             <div className="mt-5 space-y-4 text-slate-600">
-              <p>Emmanuel brings together engineering expertise, commercial strategy and clean-energy innovation leadership. His background spans conventional power systems, renewable energy technologies, hydrogen and electrification.</p>
+              <p>Jack brings together engineering expertise, commercial strategy and clean-energy innovation leadership. His background spans conventional power systems, renewable energy technologies, hydrogen and electrification.</p>
               <p>He has led complex engineering and product development initiatives with global organisations including Bosch UK and Cummins, managing cross-functional teams, stakeholder partnerships and the introduction of next-generation energy solutions. His experience covers diesel and gas power generation, EV charging infrastructure, battery storage, hydrogen systems and low-carbon mobility.</p>
-              <p>At Radiant, Emmanuel is leading the development of scalable energy solutions designed to widen access to reliable, affordable and sustainable power infrastructure, particularly in underserved markets.</p>
+              <p>At Radiant, Jack is leading the development of scalable energy solutions designed to widen access to reliable, affordable and sustainable power infrastructure, particularly in underserved markets.</p>
             </div>
           </div>
         </div>

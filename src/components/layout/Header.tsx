@@ -8,6 +8,7 @@ import { mainNav } from '@/data/site';
 import { Logo } from '@/components/icons';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
+import { CartButton } from '@/components/cart/CartButton';
 
 export function Header() {
   const pathname = usePathname();
@@ -34,20 +35,24 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          <CartButton />
           <Button href="/contact" className="px-4 py-2">Contact</Button>
         </nav>
 
-        <button
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-navy lg:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label="Toggle navigation"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
+        <div className="flex items-center gap-3 lg:hidden">
+          <CartButton />
+          <button
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-navy"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label="Toggle navigation"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
       </Container>
 
       {open && (

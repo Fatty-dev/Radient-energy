@@ -26,8 +26,8 @@ export function Footer() {
             <p className="eyebrow-light">Contact</p>
             <ul className="mt-4 space-y-2 text-sm">
               <li>{siteConfig.address}</li>
-              <li>{siteConfig.email}</li>
-              <li>{siteConfig.phone}</li>
+              <li><a href={`mailto:${siteConfig.email}`} className="hover:text-white">{siteConfig.email}</a></li>
+              <li><a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} className="hover:text-white">{siteConfig.phone}</a></li>
             </ul>
             <Link href="/contact" className="mt-4 inline-block text-sm font-semibold text-white hover:underline">Enquiry form →</Link>
           </div>

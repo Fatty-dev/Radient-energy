@@ -46,7 +46,6 @@ export default function SolutionsPage() {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-sm text-slate-500">Radiant does not currently present any item on this site as a commercially operational offering.</p>
       </Section>
 
       {pillars.map((p, i) => (

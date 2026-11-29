@@ -29,9 +29,9 @@ export default function ContactPage() {
               <p className="font-bold text-navy">{siteConfig.name}</p>
               <ul className="mt-3 space-y-1.5 text-sm text-slate-600">
                 <li>{siteConfig.address}</li>
-                <li>{siteConfig.email}</li>
-                <li>{siteConfig.phone}</li>
-                <li>{siteConfig.linkedin}</li>
+                <li><a href={`mailto:${siteConfig.email}`} className="text-link hover:underline">{siteConfig.email}</a></li>
+                <li><a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} className="text-link hover:underline">{siteConfig.phone}</a></li>
+                <li><a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">LinkedIn</a></li>
               </ul>
             </address>
           </div>

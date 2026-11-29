@@ -55,7 +55,7 @@ export const pillars: Pillar[] = [
   {
     number: '04', slug: 'integrated-infrastructure', title: 'Integrated Energy Infrastructure', shortTitle: 'Integrated Infrastructure', icon: 'network',
     tone: 'capability', toneLabel: 'Capability',
-    homeSummary: 'Hybrid systems and intelligent energy management that bring generation, storage and demand together.',
+    homeSummary: 'Radiant Energy Systems is built around the integration of four complementary technology areas, bringing them together into one multidisciplinary ecosystem that works seamlessly to deliver greater value and an enhanced experience for our customers. Each technology area can operate independently as a standalone solution, providing its own distinct value. However, the true potential lies in their integration—creating a smarter, more efficient and interconnected energy system where the whole is greater than the sum of its parts.',
     description: "This is where Radiant's own contribution is concentrated: designing how generation, storage, charging and site loads operate as a single hybrid system under intelligent energy management.",
     tags: ['Hybrid energy systems', 'Intelligent energy management', 'System integration and project development'],
     connects: 'Energy management decides, moment by moment, whether power flows from solar, battery or grid, and to which load. It is the layer that turns separate assets into infrastructure.',
