@@ -87,8 +87,8 @@ export default function AboutPage() {
           </div>
           <div>
             <div className='flex items-center gap-4'>
-            <h2 className="text-3xl font-bold">Jack</h2>
             <h2 className="text-3xl font-bold">Emmamuel</h2>
+            <h2 className="text-3xl font-bold">Jack</h2>
             </div>
             <p className="mt-1 text-sm font-semibold text-leaf">Founder and Chief Executive Officer</p>
             <div className="mt-5 space-y-4 text-slate-600">
