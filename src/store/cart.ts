@@ -12,6 +12,7 @@ export interface CartItem {
 interface CartStore {
   items: CartItem[];
   isOpen: boolean;
+  hasHydrated: boolean;
 
   // Actions
   addItem: (product: Product, quantity?: number) => void;
@@ -21,6 +22,7 @@ interface CartStore {
   openCart: () => void;
   closeCart: () => void;
   toggleCart: () => void;
+  setHasHydrated: (state: boolean) => void;
 
   // Computed
   getTotalItems: () => number;
@@ -33,6 +35,9 @@ export const useCartStore = create<CartStore>()(
     (set, get) => ({
       items: [],
       isOpen: false,
+      hasHydrated: false,
+
+      setHasHydrated: (state) => set({ hasHydrated: state }),
 
       addItem: (product, quantity = 1) => {
         set((state) => {
@@ -98,6 +103,9 @@ export const useCartStore = create<CartStore>()(
     {
       name: 'radiant-cart',
       partialize: (state) => ({ items: state.items }),
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
     }
   )
 );

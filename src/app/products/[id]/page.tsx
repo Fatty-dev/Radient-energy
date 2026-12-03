@@ -7,6 +7,7 @@ import { Section } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
 import { AddToCartButton } from '@/components/products/AddToCartButton';
 import { products, getProductById, formatPrice, productCategories } from '@/data/products';
+import { getProductDocumentsFolder } from '@/data/productDocuments';
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -31,6 +32,7 @@ export default async function ProductPage({ params }: Params) {
   const relatedProducts = products
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 4);
+  const documentsFolder = getProductDocumentsFolder(id);
 
   return (
     <>
@@ -84,13 +86,26 @@ export default async function ProductPage({ params }: Params) {
               <AddToCartButton product={product} />
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button href={`/contact?type=project&product=${product.id}`} variant="outlineDark" className="flex-1">
                 Ask a Question
               </Button>
               <Button href="tel:+447955175210" variant="outlineDark" className="flex-1">
                 Call Us
               </Button>
+              {documentsFolder && (
+                <a
+                  href={documentsFolder}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-navy transition hover:border-leaf hover:text-leaf"
+                >
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  Download Guide
+                </a>
+              )}
             </div>
 
             {product.warranty && (
@@ -145,7 +160,7 @@ export default async function ProductPage({ params }: Params) {
       )}
 
       {product.notes && product.notes.length > 0 && (
-        <Section tone="mist">
+        <Section>
           <h2 className="text-2xl font-bold">Important Notes</h2>
           <ul className="mt-6 space-y-3">
             {product.notes.map((note, idx) => (

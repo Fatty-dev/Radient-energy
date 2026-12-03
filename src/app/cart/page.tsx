@@ -8,7 +8,27 @@ import { Section } from '@/components/ui/Section';
 import { Container } from '@/components/ui/Container';
 
 export default function CartPage() {
-  const { items, removeItem, updateQuantity, getTotalPrice, clearCart } = useCartStore();
+  const { items, removeItem, updateQuantity, getTotalPrice, clearCart, hasHydrated } = useCartStore();
+
+  // Wait for hydration to prevent mismatch between server and client
+  if (!hasHydrated) {
+    return (
+      <>
+        <div className="bg-navy py-16">
+          <Container>
+            <p className="eyebrow-light">Shopping Cart</p>
+            <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">Your Cart</h1>
+          </Container>
+        </div>
+        <Section>
+          <div className="mx-auto max-w-md py-16 text-center">
+            <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-leaf border-t-transparent" />
+            <p className="mt-4 text-slate-600">Loading cart...</p>
+          </div>
+        </Section>
+      </>
+    );
+  }
 
   if (items.length === 0) {
     return (
