@@ -134,6 +134,17 @@ export const products: Product[] = [
     ],
   },
 
+  // ── Test Product ─────────────────────────────
+  {
+    id: 'test-product',
+    name: 'Test Product - £1',
+    partNo: 'TEST-001',
+    category: 'accessories',
+    price: 1.00,
+    image: '/images/placeholder.png',
+    description: 'Test product for payment testing. This product costs £1.',
+  },
+
   // ── Accessories ─────────────────────────────
   {
     id: 'myenergi-harvi',
