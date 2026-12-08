@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe/client';
-import { createClient } from '@/lib/supabase/client';
+import { createServerClient } from '@/lib/supabase/server';
+import { sendOrderEmails } from '@/lib/email/resend';
 import Stripe from 'stripe';
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -72,7 +73,7 @@ export async function POST(request: NextRequest) {
 }
 
 async function handleSuccessfulPayment(session: Stripe.Checkout.Session) {
-  const supabase = createClient();
+  const supabase = createServerClient();
 
   // Parse metadata
   const metadata = session.metadata || {};
@@ -125,8 +126,6 @@ async function handleSuccessfulPayment(session: Stripe.Checkout.Session) {
       billing_address: null,
       notes: metadata.notes || null,
       status: 'confirmed', // Payment confirmed by Stripe
-      stripe_session_id: session.id,
-      stripe_payment_intent: session.payment_intent as string,
     } as never);
 
   if (orderError) {
@@ -155,4 +154,30 @@ async function handleSuccessfulPayment(session: Stripe.Checkout.Session) {
   }
 
   console.log(`Order ${orderNumber} created successfully for session ${session.id}`);
+
+  // Send confirmation emails
+  const customerEmail = customerDetails?.email || session.customer_email || '';
+  const customerName = `${shippingAddress.first_name} ${shippingAddress.last_name}`.trim();
+
+  if (customerEmail) {
+    await sendOrderEmails({
+      orderNumber,
+      customerEmail,
+      customerName,
+      items: orderItems.map((item: { product_name: string; product_part_no: string; quantity: number; unit_price: number; total_price: number }) => ({
+        product_name: item.product_name,
+        product_part_no: item.product_part_no,
+        quantity: item.quantity,
+        unit_price: item.unit_price,
+        total_price: item.total_price,
+      })),
+      subtotal,
+      vat,
+      total,
+      shippingAddress,
+      notes: metadata.notes || null,
+    });
+  } else {
+    console.warn(`[Email] No customer email for order ${orderNumber}, skipping emails`);
+  }
 }
