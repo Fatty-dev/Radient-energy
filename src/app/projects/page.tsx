@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'Our Projects', description: 'Project
 export default function ProjectsPage() {
   return (
     <>
-      <PageHero eyebrow="Our projects" title="Projects and concepts in development." intro="Radiant's portfolio applies one integrated architecture at different scales, from a single carport to a full charging park. Everything shown here is under development and none is yet commercially operational." />
+      <PageHero eyebrow="Our projects" title="Projects and concepts in development." intro="Radiant's portfolio applies one integrated architecture at different scales, from a single carport to a full charging park." />
       <Section>
         <ProjectsGrid projects={projects} />
         <div className="mt-8 flex flex-col gap-4 rounded-md bg-mist p-7 md:flex-row md:items-center md:justify-between">

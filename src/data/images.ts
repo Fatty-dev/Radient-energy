@@ -4,6 +4,7 @@ export const images = {
   // ── Local images ──────────────────────────────
   homeHero: '/images/img5.png',
   radiantParks: '/images/img6.png',
+  charge: '/images/charge.jpg',
   chargeRezQ: '/images/chargerq.png',
   chargeRezQCarport: '/images/img1.png',
   chargeRezQEnergyHub: u('photo-1508514177221-188b1cf16e9d'),  // using previous carport image

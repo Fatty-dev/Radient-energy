@@ -9,7 +9,7 @@ export const siteConfig = {
   address: '8 Arable Road, Stockton-on-Tees, TS19 8GN, United Kingdom',
   email: 'info@radiantenergysystems.co.uk',
   phone: '+44 (0)7955175210',
-  linkedin: 'https://www.linkedin.com/company/radiant-energy-systems',
+  linkedin: 'https://www.linkedin.com/company/146888869/admin/dashboard/',
   jurisdiction: 'England and Wales',
   companyNumber: '14405449',
   year: 2026,
