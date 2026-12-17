@@ -12,6 +12,11 @@ const company = [
 ];
 
 export function Footer() {
+  // Filter to only show projects that are in development (not "Ready")
+  const developmentProjects = projects.filter((p) => p.statusLabel !== 'Ready');
+  // Remove duplicates by slug
+  const uniqueProjects = developmentProjects.filter((p, i, arr) => arr.findIndex((x) => x.slug === p.slug) === i);
+
   return (
     <footer className="bg-navy-900 text-slate-300">
       <Container className="py-14">
@@ -21,7 +26,7 @@ export function Footer() {
             <p className="mt-3 text-sm leading-relaxed">{siteConfig.tagline}</p>
           </div>
           <FooterCol title="Company" links={company} />
-          <FooterCol title="Projects in development" links={projects.map((p) => ({ href: `/projects/${p.slug}`, label: p.name }))} />
+          <FooterCol title="Projects in development" links={uniqueProjects.map((p) => ({ href: `/projects#${p.slug}`, label: p.name }))} />
           <div>
             <p className="eyebrow-light">Contact</p>
             <ul className="mt-4 space-y-2 text-sm">
@@ -37,11 +42,13 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {siteConfig.year} {siteConfig.name}. Registered in {siteConfig.jurisdiction}, company number {siteConfig.companyNumber}.</p>
+          {/* Legal links temporarily hidden
           <div className="flex gap-5">
             <Link href="/privacy" className="underline hover:text-white">Privacy policy</Link>
             <Link href="/cookies" className="underline hover:text-white">Cookies</Link>
             <Link href="/terms" className="underline hover:text-white">Terms of use</Link>
           </div>
+          */}
         </div>
       </Container>
     </footer>

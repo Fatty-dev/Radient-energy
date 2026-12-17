@@ -36,7 +36,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
 
       <div className="space-y-6">
         {visible.map((p) => (
-          <article key={p.slug} className="grid overflow-hidden rounded-md border border-slate-200 bg-white lg:grid-cols-2">
+          <article key={p.slug} id={p.slug} className="grid overflow-hidden rounded-md border border-slate-200 bg-white lg:grid-cols-2">
             <Figure src={p.image} alt={p.imageAlt} placeholder={`[VISUALISATION TO BE SUPPLIED: ${p.imagePlaceholder}]`} aspect="aspect-[4/3] lg:aspect-auto lg:h-full" className="lg:h-full [&>div]:rounded-none [&>div]:lg:h-full" />
             <div className="flex flex-col justify-center p-8">
               <Badge tone={p.status} className="w-fit">{p.featured ? 'Featured · ' : ''}{p.statusLabel}</Badge>

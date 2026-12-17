@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { PageHero } from '@/components/sections/PageHero';
 import { Section } from '@/components/ui/Section';
 import { ArrowLink } from '@/components/ui/ArrowLink';
@@ -23,7 +22,7 @@ export default function IndustriesPage() {
                 {i.relevant.map((r, idx) => (
                   <span key={r.href}>
                     {idx > 0 && ' · '}
-                    <Link href={r.href} className="font-medium text-link underline">{r.label}</Link>
+                    <span className="font-medium text-slate-700">{r.label}</span>
                   </span>
                 ))}
               </p>
