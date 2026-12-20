@@ -128,8 +128,8 @@ export default function HomePage() {
           <Figure src={featuredProject.image} alt={featuredProject.imageAlt} placeholder={featuredProject.imagePlaceholder} className="p-4 lg:p-6" aspect="aspect-[4/3]" />
         </div>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {secondaryProjects.map((p) => (
-            <Link key={p.slug} href={`/projects/${p.slug}`} className="group overflow-hidden rounded-md border border-slate-200 bg-white transition-shadow hover:shadow-md">
+          {secondaryProjects.map((p, idx) => (
+            <Link key={`${p.slug}-${idx}`} href={`/projects/${p.slug}`} className="group overflow-hidden rounded-md border border-slate-200 bg-white transition-shadow hover:shadow-md">
               <Figure src={p.image} alt={p.imageAlt} placeholder={`[VISUALISATION TO BE SUPPLIED: ${p.imagePlaceholder}]`} aspect="aspect-[16/10]" className="[&>div]:rounded-none [&>div]:rounded-t-md" />
               <div className="p-6">
                 <Badge tone={p.status}>{p.statusLabel}</Badge>

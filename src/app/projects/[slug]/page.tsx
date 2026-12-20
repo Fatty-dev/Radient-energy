@@ -13,19 +13,23 @@ import { StatusPanel } from '@/components/sections/StatusPanel';
 import { ApplicationsList } from '@/components/sections/ApplicationsList';
 import { RelatedConcepts } from '@/components/sections/RelatedConcepts';
 
-type Params = { params: { slug: string } };
+type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  // Get unique slugs only
+  const uniqueSlugs = [...new Set(projects.map((p) => p.slug))];
+  return uniqueSlugs.map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const p = getProject(params.slug);
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params;
+  const p = getProject(slug);
   return p ? { title: p.name, description: p.tagline } : {};
 }
 
-export default function ProjectPage({ params }: Params) {
-  const project = getProject(params.slug);
+export default async function ProjectPage({ params }: Params) {
+  const { slug } = await params;
+  const project = getProject(slug);
   if (!project) notFound();
 
   const isParks = project.slug === 'radiant-parks';
