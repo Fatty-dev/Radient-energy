@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { cn } from '@/lib/cn';
 import { PageHero } from '@/components/sections/PageHero';
 import { Section } from '@/components/ui/Section';
@@ -74,7 +73,7 @@ export default function SolutionsPage() {
                   return proj ? (
                     <span key={slug}>
                       {idx > 0 && ' · '}
-                      <Link href={`/projects/${slug}`} className="font-medium text-link underline">{proj.name}</Link>
+                      <span className="font-medium text-navy">{proj.name}</span>
                     </span>
                   ) : null;
                 })}

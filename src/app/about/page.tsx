@@ -23,7 +23,7 @@ const howWeWork = [
 const markets = [
   { title: 'United Kingdom', text: "Radiant's home base and the centre of its engineering and commercial activity." },
   { title: 'Nigeria', text: 'Location of the Radiant Park Odo-Egiri development concept in Epe, Lagos.' },
-  { title: 'China', text: 'A market of interest for technology and commercial relationships. [CONFIRM SCOPE OF ACTIVITY]' },
+  { title: 'China', text: 'A market of interest for technology and commercial relationships. ' },
   { title: 'Wider international', text: 'Open to distributors and strategic partners in other markets where the same challenges apply.' },
 ];
 
