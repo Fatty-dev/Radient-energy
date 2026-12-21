@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cn } from '@/lib/cn';
@@ -33,7 +34,7 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
 
   const isParks = project.slug === 'radiant-parks';
-  const isRezQ = project.slug === 'chargerezq';
+  const isRezQ = project.slug === 'chargerezq-mobile' || project.slug === 'chargerezq-platform';
   const imageFirst = project.slug === 'chargerezq-carport';
   const cols = project.combines.items.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4';
 
@@ -51,11 +52,15 @@ export default async function ProjectPage({ params }: Params) {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div className={cn(imageFirst && 'lg:order-2')}>
             {isRezQ && (
-              <span className="mb-5 inline-block rounded bg-red-600 px-3 py-1 font-display text-lg font-extrabold text-white">
-                ChargeRezQ<span className="ml-0.5 text-yellow-300">⚡</span>
-              </span>
+              <Image
+                src="/images/charge12.jpg"
+                alt="ChargeRezQ"
+                width={180}
+                height={60}
+                className="mb-5"
+              />
             )}
-            <p className="eyebrow">The concept</p>
+            <p className="eyebrow">{project.isConcept === false ? 'The product' : 'The concept'}</p>
             <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">{project.concept.heading}</h2>
             <div className="mt-5 space-y-4 text-slate-600">
               {project.concept.paragraphs.map((t) => <p key={t}>{t}</p>)}
@@ -65,7 +70,7 @@ export default async function ProjectPage({ params }: Params) {
             src={project.image}
             alt={project.imageAlt}
             placeholder={project.imagePlaceholder}
-            caption={project.image ? 'Concept visualisation. Final design may differ.' : undefined}
+            caption={project.image && !isRezQ ? 'Concept visualisation. Final design may differ.' : undefined}
             className={cn(imageFirst && 'lg:order-1')}
           />
         </div>

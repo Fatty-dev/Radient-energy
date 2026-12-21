@@ -24,6 +24,7 @@ export interface Project {
   imageAlt: string;
   imagePlaceholder: string;
   concept: { heading: string; paragraphs: string[] };
+  isConcept?: boolean;
   combines: { eyebrow: string; heading: string; items: ProjectItem[] };
   applications: { heading: string; intro?: string; items: ProjectItem[]; note?: string };
   statusPanel: { statement: string; items: string[]; cta: string };
@@ -78,40 +79,41 @@ export const projects: Project[] = [
       items: ['Site-specific system sizing and charger configuration', 'Technology suppliers and delivery partners', 'Funding structure and commercial model', 'Permitting and programme'],
       cta: 'Enquire about Radiant Parks',
     },
-    related: ['chargerezq', 'chargerezq-carport', 'chargerezq-energyhub'],
+    related: ['chargerezq-mobile', 'chargerezq-platform', 'chargerezq-carport'],
   },
   {
-    slug: 'chargerezq',
-    name: 'ChargeRezQ',
-    shortName: 'ChargeRezQ',
+    slug: 'chargerezq-mobile',
+    name: 'ChargeRezQ Mobile',
+    shortName: 'ChargeRezQ Mobile',
     family: 'chargerezq',
     status: 'platform',
     statusLabel: 'Ready',
-    tagline: 'A developing mobile and off-grid EV charging platform, intended to bring charge to the vehicle when the vehicle cannot get to a charger.',
-    summary: 'A developing mobile and off-grid EV charging platform intended to provide emergency charging and flexible charging infrastructure.',
-    homeSummary: 'A mobile and off-grid EV charging platform intended for emergency and flexible charging.',
+    tagline: 'A mobile and off-grid EV charging platform, bringing charge to the vehicle when the vehicle cannot get to a charger.',
+    summary: 'A mobile and off-grid EV charging platform for emergency charging and flexible charging infrastructure.',
+    homeSummary: 'A mobile and off-grid EV charging platform for emergency and flexible charging.',
     applicationsLine: 'roadside assistance, fleets, remote locations, temporary sites',
     image: images.charge,
-    imageAlt: 'Concept visualisation of a ChargeRezQ containerised mobile charging unit',
-    imagePlaceholder: 'ChargeRezQ concept',
+    imageAlt: 'ChargeRezQ Mobile charging unit',
+    imagePlaceholder: 'ChargeRezQ Mobile',
     concept: {
       heading: 'Charging that goes where it is needed.',
       paragraphs: [
-        'Fixed chargers serve drivers who can reach them. ChargeRezQ is being developed for the situations in between: a vehicle out of range at the roadside, a fleet working away from its depot, a site with no charging at all.',
-        'The platform is intended to provide both emergency charging and flexible charging infrastructure that can be deployed, moved and redeployed without a permanent grid connection.',
+        'Fixed chargers serve drivers who can reach them. ChargeRezQ Mobile is for the situations in between: a vehicle out of range at the roadside, a fleet working away from its depot, a site with no charging at all.',
+        'ChargeRezQ Mobile provides both emergency charging and flexible charging infrastructure that can be deployed, moved and redeployed without a permanent grid connection.',
       ],
     },
+    isConcept: false,
     combines: {
-      eyebrow: 'What it is intended to do',
+      eyebrow: 'What it does',
       heading: 'Three roles for one platform.',
       items: [
         { title: 'Emergency charging', text: 'Enough charge delivered at the roadside for a stranded vehicle to continue its journey.' },
         { title: 'Flexible infrastructure', text: 'Charging capacity that can be positioned where demand is, then moved as demand changes.' },
-        { title: 'Off-grid operation', text: 'Intended to charge vehicles without depending on a grid connection at the point of use.' },
+        { title: 'Off-grid operation', text: 'Charges vehicles without depending on a grid connection at the point of use.' },
       ],
     },
     applications: {
-      heading: 'Who it is being developed for.',
+      heading: 'Who it is for.',
       items: [
         { title: 'Roadside assistance.', text: 'Recovery and breakdown services supporting electric vehicles.' },
         { title: 'Fleets.', text: 'Top-up charging for vehicles operating away from base.' },
@@ -120,16 +122,16 @@ export const projects: Project[] = [
       ],
     },
     statusPanel: {
-      statement: 'ChargeRezQ is a platform in development and is not yet a commercially available product.',
-      items: ['Charging power and energy capacity: [TO BE CONFIRMED]', 'Unit format and vehicle integration: [TO BE CONFIRMED]', 'Technology and manufacturing partners', 'Service and commercial model'],
-      cta: 'Enquire about ChargeRezQ',
+      statement: 'ChargeRezQ Mobile is ready for deployment.',
+      items: ['Mobile charging unit', 'Off-grid capable', 'Flexible deployment'],
+      cta: 'Enquire about ChargeRezQ Mobile',
     },
-    related: ['chargerezq-carport', 'chargerezq-energyhub', 'radiant-parks'],
+    related: ['chargerezq-platform', 'chargerezq-carport', 'chargerezq-energyhub'],
   },
   {
-    slug: 'chargerezq',
-    name: 'ChargeRezQ',
-    shortName: 'ChargeRezQ',
+    slug: 'chargerezq-platform',
+    name: 'ChargeRezQ Platform',
+    shortName: 'ChargeRezQ Platform',
     family: 'chargerezq',
     status: 'platform',
     statusLabel: 'Platform in development',
@@ -139,7 +141,7 @@ export const projects: Project[] = [
     applicationsLine: 'roadside assistance, fleets, remote locations, temporary sites',
     image: images.chargeRezQ,
     imageAlt: 'Concept visualisation of a ChargeRezQ containerised mobile charging unit',
-    imagePlaceholder: 'ChargeRezQ concept',
+    imagePlaceholder: 'ChargeRezQ Platform concept',
     concept: {
       heading: 'Charging that goes where it is needed.',
       paragraphs: [
@@ -166,11 +168,11 @@ export const projects: Project[] = [
       ],
     },
     statusPanel: {
-      statement: 'ChargeRezQ is a platform in development and is not yet a commercially available product.',
+      statement: 'ChargeRezQ Platform is in development and is not yet a commercially available product.',
       items: ['Charging power and energy capacity: [TO BE CONFIRMED]', 'Unit format and vehicle integration: [TO BE CONFIRMED]', 'Technology and manufacturing partners', 'Service and commercial model'],
-      cta: 'Enquire about ChargeRezQ',
+      cta: 'Enquire about ChargeRezQ Platform',
     },
-    related: ['chargerezq-carport', 'chargerezq-energyhub', 'radiant-parks'],
+    related: ['chargerezq-mobile', 'chargerezq-carport', 'chargerezq-energyhub'],
   },
   {
     slug: 'chargerezq-carport',
