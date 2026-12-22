@@ -92,7 +92,7 @@ export const projects: Project[] = [
     summary: 'A mobile and off-grid EV charging platform for emergency charging and flexible charging infrastructure.',
     homeSummary: 'A mobile and off-grid EV charging platform for emergency and flexible charging.',
     applicationsLine: 'roadside assistance, fleets, remote locations, temporary sites',
-    image: images.charge,
+    image: '/images/chargerq2.jpeg',
     imageAlt: 'ChargeRezQ Mobile charging unit',
     imagePlaceholder: 'ChargeRezQ Mobile',
     concept: {

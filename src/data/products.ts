@@ -34,7 +34,7 @@ export const products: Product[] = [
     name: 'Tesla Gen 3 Wall Connector - 7kW/22kW Type 2 Tethered',
     partNo: 'TES-WALLCONNECTOR-G3',
     category: 'ev-chargers',
-    price: 441.00,
+    price: 456.00,
     image: '/images/tesla gn3.png',
     description: 'Wall Connector is our most convenient charging solution for Tesla and non-Tesla electric vehicles. The lightweight design allows for versatile, indoor or outdoor mounting that adapts to a range of electrical systems - designed for houses, apartments, hospitality properties and workplaces.',
     features: [
@@ -60,7 +60,7 @@ export const products: Product[] = [
     partNo: 'FE-EVL07PMC',
     supplierPartNo: 'L07PMC',
     category: 'ev-chargers',
-    price: 366.64,
+    price: 381.64,
     image: '/images/fox.jpg',
     description: 'Fox L Series EV Charger with dynamic load balancing, solar linkage capability and multiple connectivity options.',
     features: [
@@ -87,7 +87,7 @@ export const products: Product[] = [
     partNo: 'MYENZAPPI-2H07TB-G',
     supplierPartNo: 'ZAPPI-2H07TB-G',
     category: 'ev-chargers',
-    price: 779.92,
+    price: 794.92,
     image: '/images/Zappi.png',
     description: 'Charge your EV with your PV! Zappi has three charging modes: ECO, ECO+ and Fast. ECO settings use solar or wind energy integrated with grid power. In Fast mode zappi operates like any other mains powered EV charger.',
     features: [
@@ -118,7 +118,7 @@ export const products: Product[] = [
     name: 'SolarEdge ONE EV Charger, 7.4kW / 1ph, Socket, PEN fault detection',
     partNo: 'SEEVN74SU0-01',
     category: 'ev-chargers',
-    price: 590.00,
+    price: 605.00,
     image: '/images/solarEdge.jpg',
     description: 'SolarEdge ONE EV Charger for UK, 7.4kW / 1ph, Socket, WiFi, Ethernet, RFID, ISO15118, G100 compliance, tamper protection and PEN fault detection.',
     features: [
@@ -138,7 +138,7 @@ export const products: Product[] = [
     name: 'Dahua D-Volt Compact DHI-ICS-A070E-H2J-Z-PEN 7kW EV Charger – Type 2 Socket, PEN Protection',
     partNo: 'DHI-ICS-A070E-H2J-Z-PEN',
     category: 'ev-chargers',
-    price: 273.00,
+    price: 288.00,
     image: '/images/dahua-socket.png',
     description: 'D-Volt Compact is a sleek and compact home EV charger designed for seamless integration into residential spaces. With its minimalist aesthetic and compact form, it combines elegant design with effortless installation and intuitive operation. Built with multiple layers of electrical protection, it delivers a safe, reliable, and user-friendly charging experience.',
     features: [
@@ -172,7 +172,7 @@ export const products: Product[] = [
     name: 'Dahua D-Volt Compact DHI-ICS-A070E-H2J-PEN 7kW EV Charger – 5m Type 2 Cable, PEN Protection',
     partNo: 'DHI-ICS-A070E-H2J-PEN',
     category: 'ev-chargers',
-    price: 325.00,
+    price: 340.00,
     image: '/images/dahua-tethered.png',
     description: 'D-Volt Compact is a sleek and compact home EV charger designed for seamless integration into residential spaces. With its minimalist aesthetic and compact form, it combines elegant design with effortless installation and intuitive operation. Built with multiple layers of electrical protection, it delivers a safe, reliable, and user-friendly charging experience.',
     features: [
@@ -213,7 +213,7 @@ export const products: Product[] = [
     supplierPartNo: 'HARVI-65A3P',
     category: 'accessories',
     subcategory: 'EV Monitoring and Control',
-    price: 70.16,
+    price: 85.16,
     image: '/images/myenergi.png',
     description: 'The harvi is an essential part of the installation process, saving time and money. It has many great qualities including eliminating unsightly wiring around the home. This intelligent device enables myenergi\'s products to be installed remote from the current transformers.',
     features: [
@@ -233,7 +233,7 @@ export const products: Product[] = [
     supplierPartNo: 'SE-ACCRF10-01',
     category: 'accessories',
     subcategory: 'Access Control',
-    price: 96.41,
+    price: 111.41,
     image: '/images/RFID.png',
     description: 'RFID access cards for SolarEdge EV Chargers. Pack of 10 cards.',
     specifications: [
@@ -250,7 +250,7 @@ export const products: Product[] = [
     supplierPartNo: 'BAT-10K1PS0B-02',
     category: 'battery-storage',
     subcategory: 'Li-ion Battery Pack',
-    price: 4539.83,
+    price: 4639.83,
     image: '/images/Solaredgehome.png',
     description: 'SolarEdge Home Battery - 1PH 400V 10kWh Battery - Version 2. Compatible with all models of SolarEdge single phase HD wave inverters including both Home wave and Home hub. Integrates with the complete SolarEdge residential offering, providing a single point of contact for warranty, support, training, and simplified logistics & operations.',
     features: [
@@ -288,7 +288,7 @@ export const products: Product[] = [
     supplierPartNo: 'S6-EH3P50K-H (Display)',
     category: 'battery-storage',
     subcategory: 'Hybrid Inverter',
-    price: 4252.65,
+    price: 4352.65,
     image: '/images/Solis.png',
     description: 'Solis Three Phase High Voltage Energy Storage Inverter. High voltage, three-phase energy storage for commercial applications.',
     features: [
@@ -336,7 +336,7 @@ export const products: Product[] = [
     partNo: 'FE-PQ1-5.0-EQ-10',
     category: 'battery-storage',
     subcategory: 'Storage Package',
-    price: 3745.88,
+    price: 3845.88,
     image: '/images/Fox Ess.jpg',
     description: 'Fox ESS Stackable AIO PQ Series (Single-Phase). The Fox ESS Stackable AIO PQ Series is a next-generation all-in-one residential energy storage solution, combining a single-phase hybrid inverter with scalable LFP battery storage in a compact, modular design.',
     features: [
@@ -368,7 +368,7 @@ export const products: Product[] = [
     supplierPartNo: 'CQ16 (16.07kWh)',
     category: 'battery-storage',
     subcategory: 'Li-ion Battery Pack',
-    price: 2401.29,
+    price: 2501.29,
     image: '/images/Fox ess cq16.png',
     description: 'The CQ16 is a high-performance, high voltage battery storage system. The largest modular storage solution from Fox ESS, developed for the H3 Plus to provide maximum scalability. The CQ16 is an indoor battery and uses intelligent air cooling control.',
     features: [
@@ -402,7 +402,7 @@ export const products: Product[] = [
     supplierPartNo: 'Battery Based for CQ16',
     category: 'battery-storage',
     subcategory: 'Battery Base',
-    price: 306.16,
+    price: 406.16,
     image: '/images/Fox ess bmx.png',
     description: 'Battery base for the Fox ESS CQ16 storage system. Required for floor mounting of CQ16 battery modules.',
     specifications: [
@@ -416,7 +416,7 @@ export const products: Product[] = [
     supplierPartNo: 'CQ16 BMS BOX',
     category: 'battery-storage',
     subcategory: 'Battery Base',
-    price: 1513.88,
+    price: 1613.88,
     image: '/images/Fox ESs CQ.jpg',
     description: 'BMS (Battery Management System) Box for the Fox ESS CQ16 storage system. Required for managing CQ16 battery stacks.',
     specifications: [

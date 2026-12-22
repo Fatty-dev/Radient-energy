@@ -324,8 +324,8 @@ function CheckoutContent() {
                   <dd className="font-semibold text-navy">{formatPrice(vat)}</dd>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <dt className="text-slate-600">Shipping</dt>
-                  <dd className="font-semibold text-navy">Calculated after order</dd>
+                  <dt className="text-slate-600">Delivery</dt>
+                  <dd className="font-semibold text-leaf">Free</dd>
                 </div>
                 <div className="flex justify-between border-t border-slate-200 pt-3">
                   <dt className="text-lg font-bold text-navy">Total</dt>
