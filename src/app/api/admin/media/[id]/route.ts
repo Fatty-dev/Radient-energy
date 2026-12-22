@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type MediaUpdate = Database['public']['Tables']['media']['Update'];
 
 // DELETE /api/admin/media/[id] - Delete a media file
 export async function DELETE(
@@ -18,7 +21,7 @@ export async function DELETE(
   // Get the media record first to get the filename
   const { data: media, error: fetchError } = await supabase
     .from('media')
-    .select('filename')
+    .select('*')
     .eq('id', id)
     .single();
 
@@ -65,11 +68,13 @@ export async function PATCH(
     const body = await request.json();
     const supabase = createAdminClient();
 
+    const updateData: MediaUpdate = {
+      alt_text: body.alt_text,
+    };
+
     const { data, error } = await supabase
       .from('media')
-      .update({
-        alt_text: body.alt_text,
-      })
+      .update(updateData)
       .eq('id', id)
       .select()
       .single();

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type ProjectUpdate = Database['public']['Tables']['projects']['Update'];
 
 // GET /api/admin/projects/[slug] - Get a single project
 export async function GET(
@@ -56,32 +59,33 @@ export async function PUT(
       }
     }
 
+    const updateData: ProjectUpdate = {
+      slug: body.slug,
+      name: body.name,
+      short_name: body.short_name,
+      family: body.family,
+      status: body.status,
+      status_label: body.status_label,
+      featured: body.featured || false,
+      tagline: body.tagline,
+      summary: body.summary,
+      home_summary: body.home_summary,
+      applications_line: body.applications_line,
+      image: body.image || null,
+      image_alt: body.image_alt,
+      image_placeholder: body.image_placeholder,
+      concept: body.concept,
+      is_concept: body.is_concept || false,
+      combines: body.combines,
+      applications: body.applications,
+      status_panel: body.status_panel,
+      related: body.related || [],
+      is_active: body.is_active,
+    };
+
     const { data, error } = await supabase
       .from('projects')
-      .update({
-        slug: body.slug,
-        name: body.name,
-        short_name: body.short_name,
-        family: body.family,
-        status: body.status,
-        status_label: body.status_label,
-        featured: body.featured || false,
-        tagline: body.tagline,
-        summary: body.summary,
-        home_summary: body.home_summary,
-        applications_line: body.applications_line,
-        image: body.image || null,
-        image_alt: body.image_alt,
-        image_placeholder: body.image_placeholder,
-        concept: body.concept,
-        is_concept: body.is_concept || false,
-        combines: body.combines,
-        applications: body.applications,
-        status_panel: body.status_panel,
-        related: body.related || [],
-        is_active: body.is_active,
-        updated_at: new Date().toISOString(),
-      })
+      .update(updateData)
       .eq('slug', slug)
       .select()
       .single();

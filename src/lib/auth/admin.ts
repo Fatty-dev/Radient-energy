@@ -1,5 +1,8 @@
 import { cookies } from 'next/headers';
 import { createAdminClient } from '@/lib/supabase/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type AdminSessionInsert = Database['public']['Tables']['admin_sessions']['Insert'];
 
 const SESSION_COOKIE_NAME = 'admin_session';
 const SESSION_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
@@ -73,12 +76,14 @@ export async function createAdminSession(
   const token = generateToken();
   const expiresAt = new Date(Date.now() + SESSION_DURATION_MS);
 
-  const { error } = await supabase.from('admin_sessions').insert({
+  const insertData: AdminSessionInsert = {
     token,
     ip_address: ipAddress || null,
     user_agent: userAgent || null,
     expires_at: expiresAt.toISOString(),
-  });
+  };
+
+  const { error } = await supabase.from('admin_sessions').insert(insertData);
 
   if (error) {
     console.error('Failed to create admin session:', error);
@@ -95,7 +100,7 @@ export async function validateAdminSession(token: string): Promise<boolean> {
   const supabase = createAdminClient();
   const { data, error } = await supabase
     .from('admin_sessions')
-    .select('expires_at')
+    .select('*')
     .eq('token', token)
     .single();
 

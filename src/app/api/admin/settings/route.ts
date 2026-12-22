@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type SettingsUpdate = Database['public']['Tables']['site_settings']['Update'];
 
 // GET /api/admin/settings - Get site settings
 export async function GET() {
@@ -34,22 +37,24 @@ export async function PUT(request: NextRequest) {
     const body = await request.json();
     const supabase = createAdminClient();
 
+    const updateData: SettingsUpdate = {
+      name: body.name,
+      short_name: body.short_name,
+      description: body.description,
+      tagline: body.tagline,
+      address: body.address,
+      email: body.email,
+      phone: body.phone,
+      linkedin: body.linkedin || null,
+      jurisdiction: body.jurisdiction,
+      company_number: body.company_number,
+      year: body.year,
+      disclaimer: body.disclaimer || null,
+    };
+
     const { data, error } = await supabase
       .from('site_settings')
-      .update({
-        name: body.name,
-        short_name: body.short_name,
-        description: body.description,
-        tagline: body.tagline,
-        address: body.address,
-        email: body.email,
-        phone: body.phone,
-        linkedin: body.linkedin || null,
-        jurisdiction: body.jurisdiction,
-        company_number: body.company_number,
-        year: body.year,
-        disclaimer: body.disclaimer || null,
-      })
+      .update(updateData)
       .eq('id', 1)
       .select()
       .single();

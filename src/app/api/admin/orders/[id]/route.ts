@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type OrderUpdate = Database['public']['Tables']['orders']['Update'];
 
 // PATCH /api/admin/orders/[id] - Update order status
 export async function PATCH(
@@ -28,9 +31,10 @@ export async function PATCH(
     }
 
     const supabase = createAdminClient();
+    const updateData: OrderUpdate = { status };
     const { data, error } = await supabase
       .from('orders')
-      .update({ status })
+      .update(updateData)
       .eq('id', id)
       .select()
       .single();

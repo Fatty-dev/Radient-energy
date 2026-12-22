@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type PartnershipInsert = Database['public']['Tables']['partnerships']['Insert'];
 
 // GET /api/admin/partnerships - List all partnerships
 export async function GET() {
@@ -33,23 +36,25 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const supabase = createAdminClient();
 
+    const insertData: PartnershipInsert = {
+      id: body.id,
+      eyebrow: body.eyebrow,
+      heading: body.heading,
+      intro: body.intro,
+      bullets: body.bullets || [],
+      note: body.note || null,
+      cta: body.cta,
+      enquiry_type: body.enquiry_type,
+      show_on_home: body.show_on_home || false,
+      home_title: body.home_title || null,
+      home_text: body.home_text || null,
+      sort_order: body.sort_order || 0,
+      is_active: body.is_active ?? true,
+    };
+
     const { data, error } = await supabase
       .from('partnerships')
-      .insert({
-        id: body.id,
-        eyebrow: body.eyebrow,
-        heading: body.heading,
-        intro: body.intro,
-        bullets: body.bullets || [],
-        note: body.note || null,
-        cta: body.cta,
-        enquiry_type: body.enquiry_type,
-        show_on_home: body.show_on_home || false,
-        home_title: body.home_title || null,
-        home_text: body.home_text || null,
-        sort_order: body.sort_order || 0,
-        is_active: body.is_active ?? true,
-      })
+      .insert(insertData)
       .select()
       .single();
 

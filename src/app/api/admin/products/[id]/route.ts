@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type ProductUpdate = Database['public']['Tables']['products']['Update'];
 
 // GET /api/admin/products/[id] - Get single product
 export async function GET(
@@ -44,20 +47,22 @@ export async function PUT(
     const body = await request.json();
     const supabase = createAdminClient();
 
-    const updateData: Record<string, unknown> = {};
-
-    // Only include fields that are present in the request
-    const fields = [
-      'name', 'part_no', 'supplier_part_no', 'category', 'subcategory',
-      'price', 'image', 'description', 'features', 'specifications',
-      'warranty', 'notes', 'is_active', 'sort_order'
-    ];
-
-    for (const field of fields) {
-      if (body[field] !== undefined) {
-        updateData[field] = body[field];
-      }
-    }
+    const updateData: ProductUpdate = {
+      name: body.name,
+      part_no: body.part_no,
+      supplier_part_no: body.supplier_part_no,
+      category: body.category,
+      subcategory: body.subcategory,
+      price: body.price,
+      image: body.image,
+      description: body.description,
+      features: body.features,
+      specifications: body.specifications,
+      warranty: body.warranty,
+      notes: body.notes,
+      is_active: body.is_active,
+      sort_order: body.sort_order,
+    };
 
     const { data, error } = await supabase
       .from('products')

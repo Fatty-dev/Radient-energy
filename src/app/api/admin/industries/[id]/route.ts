@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type IndustryUpdate = Database['public']['Tables']['industries']['Update'];
 
 // GET /api/admin/industries/[id]
 export async function GET(
@@ -43,17 +46,18 @@ export async function PUT(
     const body = await request.json();
     const supabase = createAdminClient();
 
+    const updateData: IndustryUpdate = {
+      title: body.title,
+      text: body.text,
+      relevant: body.relevant || [],
+      show_on_home: body.show_on_home || false,
+      sort_order: body.sort_order || 0,
+      is_active: body.is_active ?? true,
+    };
+
     const { data, error } = await supabase
       .from('industries')
-      .update({
-        title: body.title,
-        text: body.text,
-        relevant: body.relevant || [],
-        show_on_home: body.show_on_home || false,
-        sort_order: body.sort_order || 0,
-        is_active: body.is_active ?? true,
-        updated_at: new Date().toISOString(),
-      })
+      .update(updateData)
       .eq('id', id)
       .select()
       .single();

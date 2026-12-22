@@ -1,6 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
 import type {
-  Database,
   DbProduct,
   DbProject,
   SiteSettings,
@@ -20,10 +19,12 @@ import type { Insight } from '@/data/insights';
 import type { Pillar } from '@/data/solutions';
 
 // Create a Supabase client for public queries (uses anon key)
+// Note: We don't use the Database type parameter due to TypeScript inference issues
+// Type safety is maintained via explicit return types on query functions
 function getSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-  return createClient<Database>(url, key);
+  return createClient(url, key);
 }
 
 // Products
@@ -171,7 +172,7 @@ export function dbProductToProduct(db: DbProduct): Product {
     image: db.image,
     description: db.description,
     features: db.features || undefined,
-    specifications: (db.specifications as ProductSpecification[]) || undefined,
+    specifications: (db.specifications as unknown as ProductSpecification[]) || undefined,
     warranty: db.warranty || undefined,
     notes: db.notes || undefined,
   };
@@ -179,10 +180,10 @@ export function dbProductToProduct(db: DbProduct): Product {
 
 // Convert DbProject to Project (for existing components)
 export function dbProjectToProject(db: DbProject): Project {
-  const concept = db.concept as { heading: string; paragraphs: string[] };
-  const combines = db.combines as { eyebrow: string; heading: string; items: ProjectItem[] };
-  const applications = db.applications as { heading: string; intro?: string; items: ProjectItem[]; note?: string };
-  const statusPanel = db.status_panel as { statement: string; items: string[]; cta: string };
+  const concept = db.concept as unknown as { heading: string; paragraphs: string[] };
+  const combines = db.combines as unknown as { eyebrow: string; heading: string; items: ProjectItem[] };
+  const applications = db.applications as unknown as { heading: string; intro?: string; items: ProjectItem[]; note?: string };
+  const statusPanel = db.status_panel as unknown as { statement: string; items: string[]; cta: string };
 
   return {
     slug: db.slug,
@@ -268,7 +269,7 @@ export async function getHomeIndustries(): Promise<string[]> {
   const supabase = getSupabase();
   const { data, error } = await supabase
     .from('industries')
-    .select('title')
+    .select('*')
     .eq('is_active', true)
     .eq('show_on_home', true)
     .order('sort_order', { ascending: true });
@@ -316,7 +317,7 @@ export async function getHomePartnerships(): Promise<{ title: string; text: stri
   const supabase = getSupabase();
   const { data, error } = await supabase
     .from('partnerships')
-    .select('id, home_title, home_text')
+    .select('*')
     .eq('is_active', true)
     .eq('show_on_home', true)
     .order('sort_order', { ascending: true });

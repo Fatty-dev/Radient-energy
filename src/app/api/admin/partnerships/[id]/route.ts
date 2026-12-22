@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type PartnershipUpdate = Database['public']['Tables']['partnerships']['Update'];
 
 // GET /api/admin/partnerships/[id]
 export async function GET(
@@ -43,23 +46,24 @@ export async function PUT(
     const body = await request.json();
     const supabase = createAdminClient();
 
+    const updateData: PartnershipUpdate = {
+      eyebrow: body.eyebrow,
+      heading: body.heading,
+      intro: body.intro,
+      bullets: body.bullets || [],
+      note: body.note || null,
+      cta: body.cta,
+      enquiry_type: body.enquiry_type,
+      show_on_home: body.show_on_home || false,
+      home_title: body.home_title || null,
+      home_text: body.home_text || null,
+      sort_order: body.sort_order || 0,
+      is_active: body.is_active ?? true,
+    };
+
     const { data, error } = await supabase
       .from('partnerships')
-      .update({
-        eyebrow: body.eyebrow,
-        heading: body.heading,
-        intro: body.intro,
-        bullets: body.bullets || [],
-        note: body.note || null,
-        cta: body.cta,
-        enquiry_type: body.enquiry_type,
-        show_on_home: body.show_on_home || false,
-        home_title: body.home_title || null,
-        home_text: body.home_text || null,
-        sort_order: body.sort_order || 0,
-        is_active: body.is_active ?? true,
-        updated_at: new Date().toISOString(),
-      })
+      .update(updateData)
       .eq('id', id)
       .select()
       .single();

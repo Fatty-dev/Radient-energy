@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
-export default function AdminLoginPage() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [password, setPassword] = useState('');
@@ -41,61 +41,82 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100">
-      <div className="w-full max-w-md">
-        <div className="rounded-xl bg-white p-8 shadow-lg">
-          <div className="mb-8 text-center">
-            <h1 className="font-display text-2xl font-bold text-navy">Admin Login</h1>
-            <p className="mt-2 text-sm text-slate-600">
-              Enter your password to access the admin panel
-            </p>
-          </div>
+    <div className="w-full max-w-md">
+      <div className="rounded-xl bg-white p-8 shadow-lg">
+        <div className="mb-8 text-center">
+          <h1 className="font-display text-2xl font-bold text-navy">Admin Login</h1>
+          <p className="mt-2 text-sm text-slate-600">
+            Enter your password to access the admin panel
+          </p>
+        </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {error && (
-              <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
-                {error}
-              </div>
-            )}
-
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-navy"
-              >
-                Password
-              </label>
-              <input
-                type="password"
-                id="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                autoFocus
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-4 py-2.5 text-navy focus:border-leaf focus:outline-none focus:ring-1 focus:ring-leaf"
-                placeholder="Enter admin password"
-              />
+        <form onSubmit={handleSubmit} className="space-y-6">
+          {error && (
+            <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+              {error}
             </div>
+          )}
 
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full rounded-lg bg-navy py-3 font-semibold text-white transition-colors hover:bg-navy/90 disabled:opacity-70"
+          <div>
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-navy"
             >
-              {isLoading ? 'Signing in...' : 'Sign In'}
-            </button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <a
-              href="/"
-              className="text-sm text-slate-500 hover:text-navy hover:underline"
-            >
-              &larr; Back to website
-            </a>
+              Password
+            </label>
+            <input
+              type="password"
+              id="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              autoFocus
+              className="mt-1.5 w-full rounded-lg border border-slate-300 px-4 py-2.5 text-navy focus:border-leaf focus:outline-none focus:ring-1 focus:ring-leaf"
+              placeholder="Enter admin password"
+            />
           </div>
+
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="w-full rounded-lg bg-navy py-3 font-semibold text-white transition-colors hover:bg-navy/90 disabled:opacity-70"
+          >
+            {isLoading ? 'Signing in...' : 'Sign In'}
+          </button>
+        </form>
+
+        <div className="mt-6 text-center">
+          <a
+            href="/"
+            className="text-sm text-slate-500 hover:text-navy hover:underline"
+          >
+            &larr; Back to website
+          </a>
         </div>
       </div>
+    </div>
+  );
+}
+
+function LoginLoading() {
+  return (
+    <div className="w-full max-w-md">
+      <div className="rounded-xl bg-white p-8 shadow-lg">
+        <div className="mb-8 text-center">
+          <h1 className="font-display text-2xl font-bold text-navy">Admin Login</h1>
+          <p className="mt-2 text-sm text-slate-600">Loading...</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function AdminLoginPage() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-slate-100">
+      <Suspense fallback={<LoginLoading />}>
+        <LoginForm />
+      </Suspense>
     </div>
   );
 }

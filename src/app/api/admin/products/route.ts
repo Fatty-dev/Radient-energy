@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type ProductInsert = Database['public']['Tables']['products']['Insert'];
 
 // GET /api/admin/products - List all products
 export async function GET(request: NextRequest) {
@@ -59,25 +62,27 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    const insertData: ProductInsert = {
+      id: body.id,
+      name: body.name,
+      part_no: body.part_no,
+      supplier_part_no: body.supplier_part_no || null,
+      category: body.category,
+      subcategory: body.subcategory || null,
+      price: body.price,
+      image: body.image,
+      description: body.description,
+      features: body.features || [],
+      specifications: body.specifications || [],
+      warranty: body.warranty || null,
+      notes: body.notes || [],
+      is_active: body.is_active ?? true,
+      sort_order: body.sort_order ?? 0,
+    };
+
     const { data, error } = await supabase
       .from('products')
-      .insert({
-        id: body.id,
-        name: body.name,
-        part_no: body.part_no,
-        supplier_part_no: body.supplier_part_no || null,
-        category: body.category,
-        subcategory: body.subcategory || null,
-        price: body.price,
-        image: body.image,
-        description: body.description,
-        features: body.features || [],
-        specifications: body.specifications || [],
-        warranty: body.warranty || null,
-        notes: body.notes || [],
-        is_active: body.is_active ?? true,
-        sort_order: body.sort_order ?? 0,
-      })
+      .insert(insertData)
       .select()
       .single();
 

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type MediaInsert = Database['public']['Tables']['media']['Insert'];
 
 // GET /api/admin/media - List all media files
 export async function GET() {
@@ -77,17 +80,19 @@ export async function POST(request: NextRequest) {
       .getPublicUrl(filename);
 
     // Save to database
+    const insertData: MediaInsert = {
+      filename,
+      original_filename: file.name,
+      mime_type: file.type,
+      size: file.size,
+      url: publicUrl,
+      alt_text: altText,
+      folder,
+    };
+
     const { data, error } = await supabase
       .from('media')
-      .insert({
-        filename,
-        original_filename: file.name,
-        mime_type: file.type,
-        size: file.size,
-        url: publicUrl,
-        alt_text: altText,
-        folder,
-      })
+      .insert(insertData)
       .select()
       .single();
 

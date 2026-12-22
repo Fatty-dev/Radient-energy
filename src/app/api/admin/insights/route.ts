@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type InsightInsert = Database['public']['Tables']['insights']['Insert'];
 
 // GET /api/admin/insights - List all insights
 export async function GET() {
@@ -33,20 +36,22 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const supabase = createAdminClient();
 
+    const insertData: InsightInsert = {
+      slug: body.slug,
+      category: body.category,
+      title: body.title,
+      summary: body.summary,
+      content: body.content || null,
+      image: body.image || null,
+      status: body.status || 'draft',
+      published_at: body.published_at || null,
+      sort_order: body.sort_order || 0,
+      is_active: body.is_active ?? true,
+    };
+
     const { data, error } = await supabase
       .from('insights')
-      .insert({
-        slug: body.slug,
-        category: body.category,
-        title: body.title,
-        summary: body.summary,
-        content: body.content || null,
-        image: body.image || null,
-        status: body.status || 'draft',
-        published_at: body.published_at || null,
-        sort_order: body.sort_order || 0,
-        is_active: body.is_active ?? true,
-      })
+      .insert(insertData)
       .select()
       .single();
 

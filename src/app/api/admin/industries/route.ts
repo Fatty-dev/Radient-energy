@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { validateAdminSession, getSessionToken } from '@/lib/auth/admin';
+import type { Database } from '@/lib/supabase/types';
+
+type IndustryInsert = Database['public']['Tables']['industries']['Insert'];
 
 // GET /api/admin/industries - List all industries
 export async function GET() {
@@ -33,16 +36,18 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const supabase = createAdminClient();
 
+    const insertData: IndustryInsert = {
+      title: body.title,
+      text: body.text,
+      relevant: body.relevant || [],
+      show_on_home: body.show_on_home || false,
+      sort_order: body.sort_order || 0,
+      is_active: body.is_active ?? true,
+    };
+
     const { data, error } = await supabase
       .from('industries')
-      .insert({
-        title: body.title,
-        text: body.text,
-        relevant: body.relevant || [],
-        show_on_home: body.show_on_home || false,
-        sort_order: body.sort_order || 0,
-        is_active: body.is_active ?? true,
-      })
+      .insert(insertData)
       .select()
       .single();
 
