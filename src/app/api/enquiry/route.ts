@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { enquiryTypes } from '@/data/site';
+import { createAdminClient } from '@/lib/supabase/admin';
 
 const validTypes = new Set<string>(enquiryTypes.map((t) => t.value));
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -31,6 +32,23 @@ export async function POST(req: Request) {
     '',
     message,
   ].filter(Boolean).join('\n');
+
+  // Save enquiry to database
+  try {
+    const supabase = createAdminClient();
+    await supabase.from('enquiries').insert({
+      type,
+      name: name.trim(),
+      organisation: organisation.trim(),
+      email: email.trim(),
+      country: country.trim() || null,
+      message: message.trim(),
+      status: 'new',
+    });
+  } catch (err) {
+    console.error('Failed to save enquiry to database:', err);
+    // Continue even if database save fails - we still want to send the email
+  }
 
   if (process.env.RESEND_API_KEY && process.env.ENQUIRY_TO_EMAIL) {
     const res = await fetch('https://api.resend.com/emails', {

@@ -1,8 +1,11 @@
 import { Container } from '@/components/ui/Container';
 import { ArrowLink } from '@/components/ui/ArrowLink';
-import { getProject } from '@/data/projects';
+import { getProjectsForDisplay } from '@/lib/supabase/queries';
 
-export function RelatedConcepts({ slugs }: { slugs: string[] }) {
+export async function RelatedConcepts({ slugs }: { slugs: string[] }) {
+  const allProjects = await getProjectsForDisplay();
+  const getProject = (s: string) => allProjects.find((p) => p.slug === s);
+
   return (
     <section className="border-t border-slate-200 bg-white">
       <Container className="flex flex-wrap items-center gap-x-8 gap-y-3 py-8">
