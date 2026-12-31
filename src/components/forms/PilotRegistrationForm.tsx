@@ -66,6 +66,7 @@ const timeframeOptions = [
 export function PilotRegistrationForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [challenges, setChallenges] = useState<string[]>([]);
+  const [errorMessage, setErrorMessage] = useState<string>('');
 
   function handleChallengeChange(value: string, checked: boolean) {
     setChallenges(prev =>
@@ -76,6 +77,7 @@ export function PilotRegistrationForm() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus('submitting');
+    setErrorMessage('');
     const formData = new FormData(e.currentTarget);
     const payload = {
       ...Object.fromEntries(formData.entries()),
@@ -87,9 +89,21 @@ export function PilotRegistrationForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error('Request failed');
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        if (data.missing && Array.isArray(data.missing)) {
+          setErrorMessage(`Missing required fields: ${data.missing.join(', ')}`);
+        } else if (data.error) {
+          setErrorMessage(data.error);
+        } else {
+          setErrorMessage(`Request failed with status ${res.status}`);
+        }
+        setStatus('error');
+        return;
+      }
       setStatus('success');
-    } catch {
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : 'Network error - please check your connection');
       setStatus('error');
     }
   }
@@ -293,10 +307,14 @@ export function PilotRegistrationForm() {
         </label>
 
         {status === 'error' && (
-          <p className="text-sm text-red-600">
-            Something went wrong submitting your request. Please try again or email us directly at{' '}
-            <a href="mailto:info@radiantenergysystems.co.uk" className="underline">info@radiantenergysystems.co.uk</a>.
-          </p>
+          <div className="rounded-md bg-red-50 border border-red-200 p-4 text-sm text-red-700">
+            <p className="font-semibold">Submission failed</p>
+            <p className="mt-1">{errorMessage || 'Unknown error'}</p>
+            <p className="mt-2 text-red-600">
+              Please try again or email us directly at{' '}
+              <a href="mailto:info@radiantenergysystems.co.uk" className="underline">info@radiantenergysystems.co.uk</a>.
+            </p>
+          </div>
         )}
 
         <Button type="submit" variant="accent" disabled={status === 'submitting'}>
