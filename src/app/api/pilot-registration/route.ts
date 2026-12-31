@@ -168,21 +168,34 @@ export async function POST(req: Request) {
 
   // Send email notification
   if (process.env.RESEND_API_KEY && process.env.ENQUIRY_TO_EMAIL) {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        from: process.env.ENQUIRY_FROM_EMAIL ?? 'website@example.com',
-        to: process.env.ENQUIRY_TO_EMAIL,
-        reply_to: email as string,
-        subject: `[ChargeRezQ Pilot] ${nextStepLabels[nextStep as string] || nextStep} — ${organisation}`,
-        text,
-      }),
-    });
-    if (!res.ok) return NextResponse.json({ error: 'Delivery failed' }, { status: 502 });
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: process.env.ENQUIRY_FROM_EMAIL ?? 'onboarding@resend.dev',
+          to: process.env.ENQUIRY_TO_EMAIL,
+          reply_to: email as string,
+          subject: `[ChargeRezQ Pilot] ${nextStepLabels[nextStep as string] || nextStep} — ${organisation}`,
+          text,
+        }),
+      });
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        console.error('Resend API error:', res.status, errorData);
+        return NextResponse.json({
+          error: `Email delivery failed: ${errorData.message || res.statusText}`
+        }, { status: 502 });
+      }
+    } catch (err) {
+      console.error('Failed to send email:', err);
+      return NextResponse.json({
+        error: 'Email service error - please try again'
+      }, { status: 502 });
+    }
   } else {
     console.info('[pilot-registration]\n' + text);
   }
