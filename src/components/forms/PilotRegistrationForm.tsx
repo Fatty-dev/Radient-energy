@@ -151,7 +151,7 @@ export function PilotRegistrationForm() {
 
         <div>
           <label htmlFor="sector" className={label}>Primary Sector / Site Type *</label>
-          <select id="sector" name="sector" required className={input}>
+          <select id="sector" name="sector" required defaultValue="" className={input}>
             <option value="" disabled>Select your sector</option>
             {sectorOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -190,7 +190,7 @@ export function PilotRegistrationForm() {
 
         <div>
           <label htmlFor="evCount" className={label}>Estimated Number of EVs / Plug-in Vehicles on Site *</label>
-          <select id="evCount" name="evCount" required className={input}>
+          <select id="evCount" name="evCount" required defaultValue="" className={input}>
             <option value="" disabled>Select range</option>
             {evCountOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -249,7 +249,7 @@ export function PilotRegistrationForm() {
 
         <div>
           <label htmlFor="timeframe" className={label}>Target Timeframe *</label>
-          <select id="timeframe" name="timeframe" required className={input}>
+          <select id="timeframe" name="timeframe" required defaultValue="" className={input}>
             <option value="" disabled>Select timeframe</option>
             {timeframeOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>{opt.label}</option>

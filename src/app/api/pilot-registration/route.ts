@@ -86,20 +86,22 @@ export async function POST(req: Request) {
   } = body as Record<string, string | string[]>;
 
   // Validate required fields
-  if (
-    !fullName?.toString().trim() ||
-    !emailRe.test(email?.toString() ?? '') ||
-    !phone?.toString().trim() ||
-    !organisation?.toString().trim() ||
-    !siteLocation?.toString().trim() ||
-    !sector?.toString().trim() ||
-    !Array.isArray(challenges) || challenges.length === 0 ||
-    !evCount?.toString().trim() ||
-    !nextStep?.toString().trim() ||
-    !timeframe?.toString().trim() ||
-    !consent
-  ) {
-    return NextResponse.json({ error: 'Missing or invalid fields' }, { status: 422 });
+  const missingFields: string[] = [];
+  if (!fullName?.toString().trim()) missingFields.push('fullName');
+  if (!emailRe.test(email?.toString() ?? '')) missingFields.push('email');
+  if (!phone?.toString().trim()) missingFields.push('phone');
+  if (!organisation?.toString().trim()) missingFields.push('organisation');
+  if (!siteLocation?.toString().trim()) missingFields.push('siteLocation');
+  if (!sector?.toString().trim()) missingFields.push('sector');
+  if (!Array.isArray(challenges) || challenges.length === 0) missingFields.push('challenges');
+  if (!evCount?.toString().trim()) missingFields.push('evCount');
+  if (!nextStep?.toString().trim()) missingFields.push('nextStep');
+  if (!timeframe?.toString().trim()) missingFields.push('timeframe');
+  if (!consent) missingFields.push('consent');
+
+  if (missingFields.length > 0) {
+    console.error('Pilot registration validation failed. Missing fields:', missingFields);
+    return NextResponse.json({ error: 'Missing or invalid fields', missing: missingFields }, { status: 422 });
   }
 
   // Format challenges for display
@@ -136,30 +138,32 @@ export async function POST(req: Request) {
     notes && `Additional Notes: ${notes}`,
   ].filter(Boolean).join('\n');
 
-  // Save to database
-  try {
-    const supabase = createAdminClient();
-    await supabase.from('pilot_registrations').insert({
-      full_name: (fullName as string).trim(),
-      job_title: (jobTitle as string).trim() || null,
-      email: (email as string).trim(),
-      phone: (phone as string).trim(),
-      organisation: (organisation as string).trim(),
-      site_location: (siteLocation as string).trim(),
-      sector: sector as string,
-      sector_other: (sectorOther as string).trim() || null,
-      challenges: challenges as string[],
-      ev_count: evCount as string,
-      daily_charging: (dailyCharging as string) || null,
-      surface: (surface as string) || null,
-      next_step: nextStep as string,
-      timeframe: timeframe as string,
-      notes: (notes as string).trim() || null,
-      status: 'new',
-    });
-  } catch (err) {
-    console.error('Failed to save pilot registration to database:', err);
-    // Continue even if database save fails - we still want to send the email
+  // Save to database (only if Supabase is configured)
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      const supabase = createAdminClient();
+      await supabase.from('pilot_registrations').insert({
+        full_name: (fullName as string).trim(),
+        job_title: (jobTitle as string).trim() || null,
+        email: (email as string).trim(),
+        phone: (phone as string).trim(),
+        organisation: (organisation as string).trim(),
+        site_location: (siteLocation as string).trim(),
+        sector: sector as string,
+        sector_other: (sectorOther as string).trim() || null,
+        challenges: challenges as string[],
+        ev_count: evCount as string,
+        daily_charging: (dailyCharging as string) || null,
+        surface: (surface as string) || null,
+        next_step: nextStep as string,
+        timeframe: timeframe as string,
+        notes: (notes as string).trim() || null,
+        status: 'new',
+      });
+    } catch (err) {
+      console.error('Failed to save pilot registration to database:', err);
+      // Continue even if database save fails - we still want to send the email
+    }
   }
 
   // Send email notification
